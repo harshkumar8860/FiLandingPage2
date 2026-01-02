@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fi Ellements - Innovate, Integrate, Inspire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0f0f17;
+            color: #e0e0ff;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(15, 15, 23, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 4px solid #764ba2;
+        }
+
+        .logo {
+            font-size: clamp(28px, 6vw, 42px);
+            /* Was: 42px */
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: clamp(120px, 20vh, 160px) 30px 80px;
+            /* Was: 140px 50px 100px */
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(118, 75, 162, 0.05) 30px, rgba(118, 75, 162, 0.05) 60px);
+            animation: glitch-bg 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glitch-bg {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 12vw, 110px);
+            /* Was: 110px */
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(20px, 5vw, 32px);
+            /* Was: 32px */
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #bb86fc;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .hero-description {
+            font-size: clamp(16px, 4vw, 22px);
+            /* Was: 22px */
+            margin: 0 auto 50px;
+            /* Was: 60px */
+            max-width: 800px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 0;
+            color: #fff;
+            padding: clamp(16px, 4vw, 22px) clamp(40px, 8vw, 60px);
+            /* Was: 22px 60px */
+            font-size: clamp(18px, 4vw, 24px);
+            /* Was: 24px */
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 8px 8px 0 #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 15px 0 #000;
+        }
+
+        .cta-button:active {
+            transform: translate(5px, 5px);
+            box-shadow: 0 0 0 #000;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 80px 50px;
+            max-width: 1400px;
+            margin: -100px auto 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            /* Was: repeat(3, 1fr) */
+            gap: 30px;
+            /* Was: 40px */
+            transform: none;
+            /* Was: skewY(-3deg) */
+        }
+
+        .stat-card {
+            background: #16213e;
+            padding: 30px 15px;
+            text-align: center;
+            border: 4px solid #764ba2;
+            transform: rotate(-2deg);
+            transition: all 0.4s;
+        }
+
+        .stat-card:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .stat-card:hover {
+            transform: rotate(0) scale(1.1);
+            z-index: 20;
+            border-color: #bb86fc;
+        }
+
+        .stat-number {
+            font-size: clamp(40px, 10vw, 72px);
+            /* Was: 72px */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: clamp(14px, 3vw, 18px);
+            /* Was: 18px */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #bb86fc;
+            margin-top: 10px;
+        }
+
+        section {
+            padding: 100px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-weight: 900;
+            text-align: center;
+            font-size: 80px;
+            font-size: clamp(48px, 10vw, 80px);
+            /* Was: 80px */
+            margin-bottom: 60px;
+            /* Was: 80px */
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 0.9;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-weight: 600;
+            font-size: clamp(28px, 4vw, 80px);
+            /* Was: 80px */
+            margin-bottom: 60px;
+            /* Was: 80px */
+            color: #bb86fc;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            transform: skewY(-3deg);
+        }
+
+        .service-card {
+            background: #16213e;
+            padding: 40px 30px;
+            border: 6px solid #764ba2;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 48%, rgba(118, 75, 162, 0.2) 50%, transparent 52%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) rotate(2deg);
+            border-color: #bb86fc;
+            box-shadow: 20px 20px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .service-card h3 {
+            font-weight: 800;
+            /* font-size: 36px;
+            margin-bottom: 30px; */
+            font-size: clamp(28px, 6vw, 36px);
+            /* Was: 36px */
+            margin-bottom: 25px;
+            /* Was: 30px */
+            color: #bb86fc;
+            text-transform: uppercase;
+        }
+
+        .service-list li {
+            /* padding: 15px 0;
+            font-size: 20px;
+            padding-left: 40px; */
+            padding: 12px 0;
+            /* Was: 15px 0 */
+            font-size: clamp(16px, 4vw, 20px);
+            /* Was: 20px */
+            padding-left: 35px;
+            /* Was: 40px */
+            font-weight: 600;
+            position: relative;
+        }
+
+        .service-list li::before {
+            content: '>>';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: 900;
+        }
+
+        .case-studies.enhanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 50px;
+            transform: skewY(2deg);
+        }
+
+        .case-card {
+            background: #1a1a2e;
+            overflow: hidden;
+            border: 6px solid #764ba2;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .case-card:hover {
+            transform: scale(1.05) rotate(-1deg);
+            border-color: #bb86fc;
+            z-index: 10;
+            box-shadow: 30px 30px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        .case-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: brightness(0.8);
+            transition: all 0.4s;
+        }
+
+        .case-card:hover .case-image {
+            filter: brightness(1.1) contrast(1.2);
+            transform: scale(1.1);
+        }
+
+        .case-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .case-header h3 {
+            font-weight: 900;
+            /* font-size: 40px;
+            margin-bottom: 15px; */
+            font-size: clamp(28px, 6vw, 40px);
+            /* Was: 40px */
+            margin-bottom: 12px;
+            /* Was: 15px */
+            text-transform: uppercase;
+        }
+
+        .case-body {
+            /* padding: 40px; */
+            padding: 30px;
+            /* Was: 40px */
+        }
+
+        .case-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #bb86fc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .case-text {
+            /* font-size: 20px; */
+            font-size: clamp(16px, 3.5vw, 20px);
+            /* Was: 20px */
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .testimonial-card {
+            background: #16213e;
+            /* padding: 60px; */
+            padding: clamp(40px, 8vw, 60px);
+            /* Was: 60px */
+            border: 6px solid #764ba2;
+            margin-bottom: 40px;
+            transform: rotate(1deg);
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            transform: rotate(0) scale(1.03);
+            border-color: #bb86fc;
+        }
+
+        .testimonial-text {
+            font-weight: 600;
+            /* font-size: 28px; */
+            /* margin-bottom: 40px; */
+            font-size: clamp(20px, 5vw, 28px);
+            /* Was: 28px */
+            margin-bottom: 30px;
+            /* Was: 40px */
+            line-height: 1.5;
+            font-style: normal;
+        }
+
+        .author-info h4 {
+            /* font-size: 28px; */
+            font-size: clamp(20px, 5vw, 28px);
+            /* Was: 28px */
+            font-weight: 800;
+            color: #bb86fc;
+        }
+
+        /* Fixed Logo Carousel */
+        .logo-carousel {
+            /* padding: 80px 0; */
+            padding: 60px 0;
+            background: #0f0f17;
+            overflow: hidden;
+            border-top: 8px solid #764ba2;
+            border-bottom: 8px solid #764ba2;
+        }
+
+        .logo-carousel:hover .logo-track {
+            animation-play-state: paused;
+        }
+
+        .logo-track {
+            display: flex;
+            gap: clamp(30px, 5vw, 80px);
+            /* Was: 80px */
+            animation: logoScroll 35s linear infinite;
+            /* Was: 40s */
+            width: max-content;
+            /* Was: calc(220px * 18 + 80px * 17) */
+        }
+
+        /* gap: 80px;
+            animation: logoScroll 40s linear infinite;
+            width: calc(220px * 18 + 80px * 17); */
+        /* Exact width for seamless loop */
+
+
+        @keyframes logoScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .logo-card {
+            min-width: 220px;
+            height: 160px;
+            background: #1a1a2e;
+            border: 4px solid #764ba2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.4s;
+            flex-shrink: 0;
+        }
+
+        .logo-card:hover {
+            transform: scale(1.2) rotate(5deg);
+            border-color: #bb86fc;
+            z-index: 10;
+        }
+
+        .logo-card img {
+            /* max-width: 150px;
+            max-height: 70px; */
+            max-width: 130px;
+            /* Was: 150px */
+            max-height: 60px;
+            /* Was: 70px */
+            object-fit: contain;
+            /* filter: grayscale(100%) opacity(0.7); */
+            transition: all 0.4s;
+        }
+
+        .logo-card:hover img {
+            filter: grayscale(0%) opacity(1);
+        }
+
+        .logo-name {
+            /* font-size: 18px; */
+            font-size: 16px;
+            /* Was: 18px */
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* padding: 140px 50px; */
+            padding: clamp(100px, 20vh, 140px) 30px;
+            /* Was: 140px 50px */
+            text-align: center;
+            border-top: 10px solid #000;
+            border-bottom: 10px solid #000;
+        }
+
+        .contact-section .section-title,
+        .contact-section .section-subtitle {
+            -webkit-text-fill-color: #fff;
+            background: none;
+        }
+
+        footer {
+            /* padding: 40px; */
+            padding: 40px 20px;
+            /* Was: 40px */
+            background: #0f0f17;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            border-top: 6px solid #764ba2;
+        }
+
+        /* Modal & Form Styles */
+        /* Enhanced Modal Styles - Replace your existing .modal and .modal-content */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Add padding to modal itself for edge spacing on mobile */
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: clamp(20px, 5vw, 40px);
+            /* Reduced from 30px/8vw/50px for compactness */
+            border: 6px solid #764ba2;
+            /* Reduced border from 8px if it was too thick */
+            width: 100%;
+            /* Full width within modal */
+            max-width: 500px;
+            /* Reduced from 600px - feels less overwhelming */
+            max-height: 90vh;
+            /* Cap height to prevent overflow on small screens */
+            overflow-y: auto;
+            /* Scroll if form grows (rare) */
+            position: relative;
+            border-radius: 8px;
+            /* Optional: Slight rounding for modern feel */
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            /* Reduced from 20px */
+            right: 20px;
+            /* Reduced from 30px */
+            font-size: 32px;
+            /* Reduced from 40px for better proportion */
+            color: #bb86fc;
+            cursor: pointer;
+            line-height: 1;
+            /* Tighten line height */
+        }
+
+        .modal-title {
+            font-size: clamp(20px, 6vw, 30px);
+            /* Reduced max from 48px */
+            font-weight: 900;
+            margin-bottom: 10px;
+            /* Reduced from 40px */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            /* Ensure centered */
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+            /* Reduced from 25px */
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            /* Fixed baseline for accessibility */
+            margin-bottom: 8px;
+            /* Reduced from 10px */
+            font-weight: 700;
+            color: #bb86fc;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: clamp(8px, 3vw, 12px);
+            /* Reduced padding for shorter inputs */
+            background: #16213e;
+            border: 3px solid #764ba2;
+            /* Reduced from 4px */
+            color: #fff;
+            font-size: 14px;
+            /* Mobile-friendly baseline */
+            border-radius: 4px;
+            /* Optional: Slight rounding */
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: clamp(8px, 4vw, 12px);
+            /* Reduced from 18px/5vw/22px */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: #fff;
+            font-size: clamp(18px, 4.5vw, 22px);
+            /* Reduced max from 26px */
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 12px;
+            /* Reduced from 20px */
+            border-radius: 4px;
+            /* Optional */
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            /* Subtle lift instead of full translate */
+            box-shadow: 0 8px 0 #000;
+            /* Adjusted shadow */
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            /* padding: 20px 40px;
+            bottom: 40px;
+            font-size: 22px; */
+            font-size: clamp(16px, 4vw, 22px);
+            /* Was: 22px */
+            padding: 16px 30px;
+            /* Was: 20px 40px */
+            bottom: 20px;
+            /* Was: 40px */
+            font-weight: 800;
+            border: 4px solid #000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                padding: 140px 30px 100px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid,
+            .case-studies.enhanced {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            /* Was: 20px */
+            .hero {
+                padding-top: 120px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                margin-top: -60px;
+            }
+
+            .services-grid,
+            .case-studies.enhanced {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .logo-track {
+                animation-duration: 30s;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                line-height: 0.85;
+            }
+
+            .hero-description {
+                max-width: 90%;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+                display: block;
+            }
+
+            .stat-card,
+            .testimonial-card {
+                transform: none;
+            }
+
+            /* Remove rotations */
+            .case-header,
+            .case-body {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Your full existing body content unchanged -->
+
+    <nav class="navbar">
+        <div class="logo">Fi Ellements</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Innovate, Integrate, Inspire</h1>
+            <p class="hero-subtitle">Creating extraordinary digital experiences since 2016</p>
+            <p class="hero-description">At Fi Ellements, we deliver practical and sustainable digital products and
+                services for today's technology-driven world. From wireframing to deployment, we meticulously manage
+                every aspect of application development.</p>
+            <button class="cta-button" onclick="openModal()">Get in Touch</button>
+        </div>
+    </section>
+
+    <!-- Stats, Services, Case Studies, Testimonials unchanged -->
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">7+</div>
+            <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Team Members</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Countries Served</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Projects Completed</div>
+        </div>
+    </div>
+
+    <section>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive digital solutions tailored to your needs</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <ul class="service-list">
+                    <li>Portal Development</li>
+                    <li>SaaS Development</li>
+                    <li>Custom Web Applications</li>
+                    <li>Website Development</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Mobile App Development</h3>
+                <ul class="service-list">
+                    <li>Progressive Web Apps</li>
+                    <li>Hybrid Applications</li>
+                    <li>Native Apps (iOS & Android)</li>
+                    <li>Desktop & TV Applications</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Software Development</h3>
+                <ul class="service-list">
+                    <li>ERP Software Development</li>
+                    <li>Custom CRM Development</li>
+                    <li>Open Source Solutions</li>
+                    <li>Backend & Frontend Development</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Startup Solutions</h3>
+                <ul class="service-list">
+                    <li>Product Consulting</li>
+                    <li>POC/MVP Development</li>
+                    <li>Product Design & Development</li>
+                    <li>Dashboard Development</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Cloud Services</h3>
+                <ul class="service-list">
+                    <li>IT Infrastructure Services</li>
+                    <li>DevOps Solutions</li>
+                    <li>Cloud Consulting</li>
+                    <li>AWS & Azure Management</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Digital Transformation</h3>
+                <ul class="service-list">
+                    <li>Business Digitalization</li>
+                    <li>Process Automation</li>
+                    <li>POS System Development</li>
+                    <li>Warehouse Solutions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Case Studies</h2>
+        <p class="section-subtitle">A showcase of partnerships and achievements</p>
+
+        <div class="case-studies enhanced">
+
+            <!-- GoMechanic -->
+            <div class="case-card">
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753" alt="GoMechanic"
+                    class="case-image">
+                <div class="case-header">
+                    <h3>GoMechanic</h3>
+                    <p>Innovative online car servicing platform</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-info">
+                        <div class="case-label">Industry</div>
+                        <div class="case-text">Automobile · Startup</div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Services</div>
+                        <div class="case-text">
+                            Conceptualization, Design, Development & Deployment
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Result</div>
+                        <div class="case-text">
+                            Scalable tech solutions from bootstrap to Series-C funding
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GetWork -->
+            <div class="case-card">
+                <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f" alt="GetWork"
+                    class="case-image">
+                <div class="case-header">
+                    <h3>GetWork</h3>
+                    <p>AI-driven placement solutions platform</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-info">
+                        <div class="case-label">Industry</div>
+                        <div class="case-text">EdTech · Startup</div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Services</div>
+                        <div class="case-text">
+                            Conceptualization, Design & Development
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Result</div>
+                        <div class="case-text">
+                            Digitized college placement cells to enhance visibility
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alder -->
+            <div class="case-card">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7" alt="Alder" class="case-image">
+                <div class="case-header">
+                    <h3>Alder</h3>
+                    <p>Premium furniture & furnishings brand</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-info">
+                        <div class="case-label">Industry</div>
+                        <div class="case-text">Home Furnishing · Startup & Franchisor</div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Services</div>
+                        <div class="case-text">
+                            Warehouse solution, unit-level inventory, Web & Mobile App
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Result</div>
+                        <div class="case-text">
+                            Complete digital transformation of business operations
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maruti Suzuki -->
+            <div class="case-card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Maruti Suzuki"
+                    class="case-image">
+                <div class="case-header">
+                    <h3>Maruti Suzuki</h3>
+                    <p>India’s leading automobile manufacturer</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-info">
+                        <div class="case-label">Industry</div>
+                        <div class="case-text">Automobile · Manufacturer</div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Services</div>
+                        <div class="case-text">
+                            Web portal for digitalizing trust events and donations
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Result</div>
+                        <div class="case-text">
+                            Digitized social initiatives and donation workflows
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View -->
+            <div class="case-card">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="View Smart Glass"
+                    class="case-image">
+                <div class="case-header">
+                    <h3>View</h3>
+                    <p>Smart glass technology for intelligent buildings</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-info">
+                        <div class="case-label">Industry</div>
+                        <div class="case-text">Construction Tech · Manufacturer & Startup</div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Services</div>
+                        <div class="case-text">
+                            Intelligent system with hardware integration & automation
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-label">Result</div>
+                        <div class="case-text">
+                            NASDAQ-listed company with $59.8M investment secured
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Client Testimonials</h2>
+        <p class="section-subtitle">
+            Discover why our clients believe the value we provide is truly invaluable
+        </p>
+
+        <div class="testimonials">
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    “Fi Ellements played a critical role in executing our product vision at GoMechanic.
+                    Their commitment, original thinking, and work ethic made them a true extension of our team.”
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?auto=format&fit=crop&w=200&q=80"
+                        class="author-img" alt="Amit Bhasin">
+                    <div class="author-info">
+                        <h4>Amit Bhasin</h4>
+                        <p>Co-founder, GoMechanic</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    “Fi Ellements has been extremely supportive in developing our systems and scaling operations.
+                    Their modern tech approach has helped us grow confidently.”
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" class="author-img" alt="Aditya Chadha">
+                    <div class="author-info">
+                        <h4>Aditya Chadha</h4>
+                        <p>Director, Alder Furniture</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    “Their technical clarity and patience in understanding business problems truly stand out.
+                    Fi Ellements consistently delivers practical solutions.”
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/65.jpg" class="author-img" alt="Dhianu Das">
+                    <div class="author-info">
+                        <h4>Dhianu Das</h4>
+                        <p>Founder & Investor, Luxury Ride</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Brands We’ve Worked With</h2>
+        <p class="section-subtitle">Trusted by startups, enterprises, and global brands</p>
+
+        <div class="logo-carousel">
+            <div class="logo-track">
+                <!-- First set -->
+                <div class="logo-card"><img src="./image1.png" alt="Bnkly">
+                    <p class="logo-name">Bnkly</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Celeb n Me">
+                    <p class="logo-name">Celeb n Me</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Travel Triangle">
+                    <p class="logo-name">Travel Triangle</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Lets Laundry">
+                    <p class="logo-name">Lets Laundry</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Revive">
+                    <p class="logo-name">Revive</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Luxury Ride">
+                    <p class="logo-name">Luxury Ride</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Carshala">
+                    <p class="logo-name">Carshala</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Schlesinger">
+                    <p class="logo-name">Schlesinger (Sago)</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Rackonnect">
+                    <p class="logo-name">Rackonnect</p>
+                </div>
+
+                <!-- Exact duplicate for seamless infinite scroll -->
+                <div class="logo-card"><img src="./image1.png" alt="Bnkly">
+                    <p class="logo-name">Bnkly</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Celeb n Me">
+                    <p class="logo-name">Celeb n Me</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Travel Triangle">
+                    <p class="logo-name">Travel Triangle</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Lets Laundry">
+                    <p class="logo-name">Lets Laundry</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Revive">
+                    <p class="logo-name">Revive</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Luxury Ride">
+                    <p class="logo-name">Luxury Ride</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Carshala">
+                    <p class="logo-name">Carshala</p>
+                </div>
+                <div class="logo-card"><img src="./image2.png" alt="Schlesinger">
+                    <p class="logo-name">Schlesinger (Sago)</p>
+                </div>
+                <div class="logo-card"><img src="./image1.png" alt="Rackonnect">
+                    <p class="logo-name">Rackonnect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section, footer unchanged -->
+
+    <div class="contact-section">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="section-subtitle">Ready to start your next project?</p>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <h4>Email</h4>
+                <a href="mailto:info@fiellements.com">info@fiellements.com</a>
+            </div>
+            <div class="contact-item">
+                <h4>Phone</h4>
+                <p>+91 97117 23615<br>+91 73034 67890</p>
+            </div>
+            <div class="contact-item">
+                <h4>Location</h4>
+                <p>Noida Sector 62<br>Uttar Pradesh, India</p>
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="openModal()">Get in Touch</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Fi Ellements. All rights reserved.</p>
+    </footer>
+
+    <!-- Contact Form Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title">Get in Touch</h2>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            console.log('Form Submitted:', { name, email, phone, timestamp: new Date().toISOString() });
+
+            showToast(`Thank you, ${name}! We'll contact you soon.`);
+
+            document.getElementById('contactForm').reset();
+            closeModal();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('successToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) closeModal();
+        };
+
+        // Fade-in observer (unchanged)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .case-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+
+</html>
